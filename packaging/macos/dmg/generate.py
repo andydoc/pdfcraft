@@ -2,7 +2,7 @@
 """Regenerate background.tiff and dmg-layout.DS_Store for the macOS DMG window (see README.md here).
 
 Needs resvg on PATH and:
-    pip install 'pillow>=12' ds_store==1.3.3 mac_alias==2.2.3
+    pip install -r packaging/macos/dmg/requirements.txt
 
 Runs on any OS, no Mac needed. Both outputs come from this script alone, so they carry nothing
 from the machine that made them: no local paths, user or disk names, dates or volume UUIDs.
