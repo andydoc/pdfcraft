@@ -11,6 +11,7 @@ scripting on CI, nothing extra installed in the signing job).
 | `background.tiff` | The background at 1x (660 × 400 px, 72 dpi) and 2x (1320 × 800 px, 144 dpi) in one HiDPI TIFF (16-colour palette, Deflate, sRGB). Goes to `.background/background.tiff`. |
 | `dmg-layout.DS_Store` | Finder's view settings for the volume: window size, icon size 128, PdfCraft.app at (326, 205), `Applications` at (574, 205), and the background. Goes to `.DS_Store` in the image; named so it isn't mistaken for (or ignored like) a Finder-generated `.DS_Store`. |
 | `generate.py` | Writes `background.tiff` and `dmg-layout.DS_Store` from the SVG and the layout above. |
+| `requirements.txt` | The pinned Python packages `generate.py` imports. Nothing in the build or CI installs them. |
 
 ## The volume name has no version
 
@@ -31,7 +32,7 @@ The DMG file name (`pdfcraft-<version>-macos-<arch>.dmg`) still carries the vers
 Edit `background.svg` (or the layout constants in `generate.py`), then run, on any OS:
 
 ```sh
-pip install 'pillow>=12' ds_store==1.3.3 mac_alias==2.2.3
+pip install -r packaging/macos/dmg/requirements.txt
 python3 packaging/macos/dmg/generate.py   # needs resvg on PATH
 ```
 
